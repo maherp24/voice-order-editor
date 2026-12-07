@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Transcribe a voice note on your device and review each change to an order.">
+    <title>Voice-order review</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <span class="app-mark" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </span>
+        <strong>Voice-order review</strong>
+        <span class="topbar-tag">Local-first demo</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <h1 id="page-title">Review the final order</h1>
+          <p>Trace each adjustment back to the note that changed it.</p>
+        </div>
+        <div class="example-control">
+          <label for="scenario">Example</label>
+          <select id="scenario"></select>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="panel notes-panel" aria-labelledby="notes-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="notes-title">Voice notes</h2>
+              <p id="scenario-description" class="subtle"></p>
+            </div>
+            <span id="notes-progress" class="count"></span>
+          </div>
+          <ol id="notes" class="note-list"></ol>
+          <div class="notes-controls">
+            <button type="button" id="apply-next" class="primary">Apply next note</button>
+            <button type="button" id="reset" class="secondary">Reset example</button>
+          </div>
+          <p id="notice" class="notice" role="status"></p>
+          <details class="input-panel">
+            <summary>Upload audio or enter text</summary>
+            <form id="custom-note">
+              <label for="attachment">Audio file <span class="subtle">(20 MiB and 60 seconds max)</span></label>
+              <input type="file" id="attachment" accept="audio/*,.wav,.mp3,.m4a,.ogg,.opus,.webm,.flac">
+              <button type="button" id="transcribe" class="secondary" disabled>Transcribe audio</button>
+              <p id="transcription-status" class="subtle" role="status" aria-live="polite"></p>
+              <label for="transcript">Transcript</label>
+              <textarea id="transcript" rows="3" maxlength="4000" required placeholder="Add two cartons of mango juice."></textarea>
+              <button type="submit" id="apply-transcript" class="primary">Apply transcript</button>
+            </form>
+          </details>
+        </section>
+
+        <div class="order-panels">
+          <section class="panel order-panel" aria-labelledby="order-title">
+            <div class="panel-heading">
+              <div>
+                <h2 id="order-title">Current order</h2>
+                <p class="subtle">Sample wholesale catalog</p>
+              </div>
+              <span id="order-status" class="chip"></span>
+            </div>
+            <div id="order" aria-live="polite"></div>
+          </section>
+          <section id="review-panel" class="review-panel" aria-labelledby="review-title" hidden>
+            <h2 id="review-title">Needs clarification</h2>
+            <ul id="reviews"></ul>
+          </section>
+          <section class="panel history-panel" aria-labelledby="history-title">
+            <div class="panel-heading"><h2 id="history-title">Change history</h2></div>
+            <ol id="history" class="history-list"></ol>
+          </section>
+        </div>
+      </div>
+
+      <footer>Review generated text before applying it. Audio stays on this device. The first browser transcription downloads speech model files.</footer>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

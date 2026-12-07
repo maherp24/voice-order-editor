@@ -1,0 +1,17 @@
+{
+  "name": "voice-order-editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": { "playwright": "1.64.1" },
+  "scripts": {
+    "start": "node server.mjs",
+    "verify": "node --test && node benchmark.mjs",
+    "benchmark": "node benchmark.mjs",
+    "browser:smoke": "node scripts/browser-smoke.mjs",
+    "browser:upload": "node scripts/browser-upload.mjs"
+  }
+}
